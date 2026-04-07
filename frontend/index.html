@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ZeeroStock — Inventory Search</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="logo">ZEERO<span>STOCK</span></div>
+    <p class="tagline">Surplus inventory. Instantly searchable.</p>
+  </header>
+
+  <main>
+    <section class="search-panel">
+      <div class="search-row">
+        <div class="field wide">
+          <label for="q">Product Name</label>
+          <input type="text" id="q" placeholder="e.g. chair, keyboard…" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="category">Category</label>
+          <select id="category">
+            <option value="">All Categories</option>
+            <option value="Furniture">Furniture</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Stationery">Stationery</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Office Supplies">Office Supplies</option>
+          </select>
+        </div>
+      </div>
+      <div class="search-row">
+        <div class="field">
+          <label for="minPrice">Min Price</label>
+          <input type="number" id="minPrice" placeholder="0" min="0" />
+        </div>
+        <div class="field">
+          <label for="maxPrice">Max Price</label>
+          <input type="number" id="maxPrice" placeholder="999" min="0" />
+        </div>
+        <div class="field btn-field">
+          <button id="searchBtn" onclick="doSearch()">
+            <span>Search</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          </button>
+          <button id="resetBtn" onclick="resetSearch()">Reset</button>
+        </div>
+      </div>
+      <div id="errorMsg" class="error-msg" style="display:none;"></div>
+    </section>
+
+    <section class="results-section">
+      <div id="resultsMeta" class="results-meta" style="display:none;"></div>
+
+      <div id="resultsContainer">
+        <div class="empty-state initial">
+          <div class="empty-icon">⌕</div>
+          <p>Search surplus inventory above to get started.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

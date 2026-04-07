@@ -1,0 +1,51 @@
+const express = require('express');
+const path = require('path');
+const inventory = require('./data/inventory.json');
+
+const app = express();
+const PORT = 3000;
+
+// Serve frontend static files
+app.use(express.static(path.join(__dirname, '../frontend')));
+
+// GET /search endpoint
+app.get('/search', (req, res) => {
+  const { q, category, minPrice, maxPrice } = req.query;
+
+  // Validate price range before filtering
+  if (minPrice && maxPrice && Number(minPrice) > Number(maxPrice)) {
+    return res.status(400).json({ message: 'Invalid price range: minPrice cannot be greater than maxPrice.' });
+  }
+
+  let results = [...inventory];
+
+  // Filter by product name (case-insensitive partial match)
+  if (q && q.trim() !== '') {
+    results = results.filter(item =>
+      item.productName.toLowerCase().includes(q.trim().toLowerCase())
+    );
+  }
+
+  // Filter by category (case-insensitive exact match)
+  if (category && category.trim() !== '') {
+    results = results.filter(item =>
+      item.category.toLowerCase() === category.trim().toLowerCase()
+    );
+  }
+
+  // Filter by minimum price
+  if (minPrice && minPrice.trim() !== '') {
+    results = results.filter(item => item.price >= Number(minPrice));
+  }
+
+  // Filter by maximum price
+  if (maxPrice && maxPrice.trim() !== '') {
+    results = results.filter(item => item.price <= Number(maxPrice));
+  }
+
+  return res.json(results);
+});
+
+app.listen(PORT, () => {
+  console.log(`Server running at http://localhost:${PORT}`);
+});

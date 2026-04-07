@@ -1,0 +1,17 @@
+[
+  { "id": 1, "productName": "Office Chair", "category": "Furniture", "price": 120, "supplier": "ABC Traders" },
+  { "id": 2, "productName": "Standing Desk", "category": "Furniture", "price": 350, "supplier": "ABC Traders" },
+  { "id": 3, "productName": "Bookshelf", "category": "Furniture", "price": 85, "supplier": "WoodCraft Co." },
+  { "id": 4, "productName": "Wireless Mouse", "category": "Electronics", "price": 25, "supplier": "TechZone Ltd." },
+  { "id": 5, "productName": "Mechanical Keyboard", "category": "Electronics", "price": 75, "supplier": "TechZone Ltd." },
+  { "id": 6, "productName": "USB-C Hub", "category": "Electronics", "price": 40, "supplier": "GadgetHub" },
+  { "id": 7, "productName": "Monitor 24 inch", "category": "Electronics", "price": 210, "supplier": "GadgetHub" },
+  { "id": 8, "productName": "Ballpoint Pens (Pack of 10)", "category": "Stationery", "price": 8, "supplier": "SupplyNest" },
+  { "id": 9, "productName": "Sticky Notes", "category": "Stationery", "price": 5, "supplier": "SupplyNest" },
+  { "id": 10, "productName": "A4 Paper Ream", "category": "Stationery", "price": 12, "supplier": "PaperWorks" },
+  { "id": 11, "productName": "Laptop Backpack", "category": "Accessories", "price": 55, "supplier": "CarryMore" },
+  { "id": 12, "productName": "Desk Lamp", "category": "Accessories", "price": 30, "supplier": "BrightGoods" },
+  { "id": 13, "productName": "Whiteboard 3x2 ft", "category": "Office Supplies", "price": 65, "supplier": "BoardMart" },
+  { "id": 14, "productName": "Filing Cabinet", "category": "Furniture", "price": 180, "supplier": "WoodCraft Co." },
+  { "id": 15, "productName": "Webcam HD 1080p", "category": "Electronics", "price": 90, "supplier": "TechZone Ltd." }
+]
