@@ -32,7 +32,7 @@ async function doSearch() {
   showLoading();
 
   try {
-    const response = await fetch(`/search?${params.toString()}`);
+    const response = await fetch(`https://zeerostock-project.onrender.com/search?${params.toString()}`);
 
     // Handle server-side error (e.g. 400 Invalid price range)
     if (!response.ok) {

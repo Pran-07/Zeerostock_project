@@ -1,9 +1,11 @@
 const express = require('express');
+const cors = require('cors');
 const path = require('path');
 const inventory = require('./data/inventory.json');
 
 const app = express();
-const PORT = 3000;
+app.use(cors());
+const PORT = process.env.PORT || 3000;
 
 // Serve frontend static files
 app.use(express.static(path.join(__dirname, '../frontend')));
